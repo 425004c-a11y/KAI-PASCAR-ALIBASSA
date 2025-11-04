@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KDC Render — Photoreal Architectural Rendering from Sketches & BIM</title>
+    <meta name="description" content="Convert sketches, Revit and ArchiCAD exports into photorealistic architectural renders. Preserve scale, apply advanced materials and share in collaborative galleries. Powered by KAI DESIGN CENTER Co., Ltd.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#C5A936',
+            },
+            animation: {
+              'infinite-scroll': 'infinite-scroll 60s linear infinite',
+              'gradient-bg': 'gradient-bg 15s ease infinite',
+            },
+            keyframes: {
+              'infinite-scroll': {
+                'from': { transform: 'translateX(0)' },
+                'to': { transform: 'translateX(-50%)' },
+              },
+              'gradient-bg': {
+                '0%, 100%': {
+                  'background-size': '200% 200%',
+                  'background-position': 'top center'
+                },
+                '50%': {
+                  'background-size': '200% 200%',
+                  'background-position': 'bottom center'
+                }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Custom scrollbar-hide utility */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+      .animated-gradient {
+        background: linear-gradient(300deg, #000000, #1a1102, #000000);
+        animation: gradient-bg 15s ease infinite;
+      }
+       @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0; /* Start hidden */
+      }
+      /* Custom Range Input Styles */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 8px;
+        background: #2d3748; /* gray-800 */
+        border-radius: 5px;
+        outline: none;
+        transition: opacity .2s;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #C5A936; /* gold */
+        cursor: pointer;
+        border-radius: 50%;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #C5A936; /* gold */
+        cursor: pointer;
+        border-radius: 50%;
+      }
+      /* Screen-reader only utility */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+    </style>
+  <script src="https://www.paypal.com/sdk/js?client-id=AXQtAmQj793dR1pVUf8YDQ6jiMFF5Vamy5x6nhmsgaF2Cb0IHwTO1ZII24Cihjutmj7deVMWnahKT0Zm&currency=USD"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/",
+    "three/": "https://aistudiocdn.com/three@^0.181.0/",
+    "react-dropzone": "https://aistudiocdn.com/react-dropzone@^14.3.8"
+  }
+}
+</script>
+</head>
+  <body class="bg-black text-white animated-gradient">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
